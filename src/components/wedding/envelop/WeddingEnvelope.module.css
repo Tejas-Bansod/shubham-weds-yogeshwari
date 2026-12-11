@@ -1,0 +1,568 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #5a0a17, #1a0208 70%); /* WebGL fallback */
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ------------------------------------------------------------------ */
+/* Envelope                                                            */
+/* ------------------------------------------------------------------ */
+
+.scene {
+  --ew: clamp(290px, min(90vw, 640px), 108svh);
+  position: relative;
+  z-index: 2;
+  width: var(--ew);
+  height: calc(var(--ew) * 0.66);
+}
+
+.topBlessing {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + clamp(14px, 2.8vw, 26px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 14px);
+  pointer-events: none;
+  text-align: center;
+}
+
+.topBlessingText {
+  font-family: var(--font-tiro-marathi), var(--font-rozha), serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f8de9a;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.topDiya {
+  width: clamp(22px, 4vw, 32px);
+  height: clamp(22px, 4vw, 32px);
+  object-fit: contain;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 205, 110, 0.28) 1.2px, transparent 1.8px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #4a0813, #2e050c);
+  box-shadow: 0 40px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(241, 197, 107, 0.5);
+}
+
+.pocket,
+.pocketBottom {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 6px;
+}
+
+.pocket {
+  clip-path: polygon(
+    0 0,
+    18% 16%,
+    35% 36%,
+    50% 56%,
+    65% 36%,
+    82% 16%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 205, 110, 0.28) 1.2px, transparent 1.8px) 0 0 / 14px 14px,
+    linear-gradient(160deg, #9b1826, #6c0b16);
+}
+
+.pocketBottom {
+  clip-path: polygon(0 100%, 24% 72%, 50% 46%, 76% 72%, 100% 100%);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 205, 110, 0.3) 1.2px, transparent 1.8px) 7px 7px / 14px 14px,
+    linear-gradient(180deg, #b51f31, #780d1b);
+}
+
+.stitch {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pocketMotif {
+  position: absolute;
+  bottom: clamp(16px, 3.6vw, 26px);
+  left: 8%;
+  right: 8%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2px, 0.6vw, 5px);
+  pointer-events: none;
+  text-align: center;
+}
+
+.pocketKalash {
+  width: clamp(20px, 4vw, 28px);
+  height: clamp(20px, 4vw, 28px);
+  object-fit: contain;
+  filter: brightness(1.55) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.pocketNames {
+  font-family: var(--font-cormorant), var(--font-rozha), serif;
+  font-size: clamp(1rem, 2.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #fce5a6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.flap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 60%;
+  z-index: 6;
+  transform-style: preserve-3d;
+}
+
+.flapFace {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 84% 38%, 68% 68%, 50% 100%, 32% 68%, 16% 38%);
+}
+
+.flapFront {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 205, 110, 0.32) 1.2px, transparent 1.8px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #bd2032, #81101d);
+}
+
+.flapBack {
+  transform: rotateX(180deg);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 205, 110, 0.35) 1.2px, transparent 1.8px) 0 0 / 14px 14px,
+    linear-gradient(0deg, #5c0a18, #3a0610);
+}
+
+.flapFace svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flapEmblem {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(10px, 2.5vw, 18px);
+  pointer-events: none;
+}
+
+.ganeshBadge {
+  width: clamp(46px, 9vw, 68px);
+  height: clamp(46px, 9vw, 68px);
+  border-radius: 50%;
+  padding: 5px;
+  background: radial-gradient(circle, #fff8e6 0%, #f5dfb0 100%);
+  border: 1.5px solid #e8c872;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 20px rgba(232, 200, 114, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.ganeshBadge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flapTitle {
+  margin-top: 5px;
+  font-family: var(--font-tiro-marathi), var(--font-rozha), serif;
+  font-size: clamp(0.85rem, 2.1vw, 1.08rem);
+  letter-spacing: 0.02em;
+  color: #f8de9a;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.stageMarigoldTL,
+.stageMarigoldTR {
+  position: absolute;
+  top: clamp(-24px, -2vw, -10px);
+  width: clamp(88px, 15vw, 180px);
+  height: clamp(88px, 15vw, 180px);
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.88;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+}
+
+.stageMarigoldTL { left: clamp(-24px, -2vw, -10px); }
+.stageMarigoldTR { right: clamp(-24px, -2vw, -10px); transform: scaleX(-1); }
+
+.flowerShower {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.flowerItem {
+  position: absolute;
+  object-fit: contain;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.sealSparkle {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.cardTopMotif {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.cardDiya {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.cardGanesh {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(139, 30, 36, 0.25));
+}
+
+/* Wax-style gold seal with Om */
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  z-index: 8;
+  width: clamp(58px, 12vw, 84px);
+  height: clamp(58px, 12vw, 84px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1;
+  color: #5a0a15;
+  background: radial-gradient(circle at 35% 30%, #ffe3a0, #d9a238 55%, #8a5a10);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.52),
+    0 0 0 3px rgba(255, 224, 150, 0.38),
+    0 0 30px rgba(255, 190, 80, 0.7);
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seal:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    0 0 0 4px rgba(255, 224, 150, 0.55),
+    0 0 42px rgba(255, 200, 95, 0.9);
+}
+
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px dotted rgba(90, 10, 21, 0.65);
+}
+
+.seal:focus-visible {
+  outline: 3px solid #fff3c4;
+  outline-offset: 4px;
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + clamp(18px, 3.5vw, 34px));
+  padding: 0 12px;
+  text-align: center;
+  color: #f8de9a;
+  font-family: var(--font-jakarta), var(--font-noto-devanagari), sans-serif;
+  font-size: clamp(0.74rem, 2vw, 0.88rem);
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  animation: breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Invitation card (designed at 520 x 720, scaled by GSAP)             */
+/* ------------------------------------------------------------------ */
+
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 520px;
+  height: 720px;
+  margin: -360px 0 0 -260px;
+  z-index: 2;
+  transform: scale(0.28);
+  transform-origin: 50% 50%;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #5a0a15;
+  background: radial-gradient(120% 80% at 50% 0%, #fff8e6 0%, #f8e6bd 70%, #efd397 100%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(160, 110, 30, 0.4);
+  will-change: transform;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.35  0 0 0 0 0.1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.frame,
+.frame2 {
+  position: absolute;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.frame { inset: 16px; border: 2px solid #c8962e; }
+.frame2 { inset: 24px; border: 1px dashed rgba(200, 150, 46, 0.85); }
+
+.corner {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+}
+.cTL { top: 12px; left: 12px; }
+.cTR { top: 12px; right: 12px; transform: scaleX(-1); }
+.cBL { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.cBR { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+.cardInner {
+  position: absolute;
+  inset: 0;
+  padding: 52px 52px 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.shloka {
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 26px;
+  color: #8f1226;
+}
+
+.kicker {
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7a5a1c;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.95;
+}
+
+.name {
+  font-family: "Great Vibes", cursive;
+  font-size: 72px;
+  color: #7a0d20;
+}
+
+.amp {
+  font-size: 40px;
+  color: #c8962e;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.invite {
+  font-size: 19px;
+  font-style: italic;
+  color: #6b4a14;
+}
+
+.divider {
+  position: relative;
+  width: 62%;
+  height: 12px;
+}
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c8962e 20%, #c8962e 80%, transparent);
+}
+.divider i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: #c8962e;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 4px #f8e6bd;
+}
+
+.date {
+  font-size: 29px;
+  font-weight: 700;
+  color: #7a0d20;
+  letter-spacing: 0.03em;
+}
+
+.time {
+  margin-top: 2px;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7a5a1c;
+}
+
+.venue {
+  font-size: 23px;
+  font-weight: 700;
+  color: #5a0a15;
+}
+
+.address {
+  font-size: 17px;
+  font-style: italic;
+  color: #6b4a14;
+}
+
+.map {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 16px;
+  border: 1px solid #c8962e;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7a0d20;
+  text-decoration: none;
+}
+.map:hover { background: rgba(200, 150, 46, 0.18); }
+
+.blessing {
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.35;
+  color: #7a5a1c;
+  max-width: 82%;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 170, 0.6) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+/* ------------------------------------------------------------------ */
+
+.replay {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  padding: 8px 20px;
+  border: 1px solid rgba(243, 217, 160, 0.6);
+  border-radius: 999px;
+  background: rgba(30, 3, 8, 0.45);
+  color: #f3d9a0;
+  font-family: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.replay:hover { background: rgba(243, 217, 160, 0.18); }

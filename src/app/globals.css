@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Indian Traditional Wedding Palette */
+  --background: #fbf6ee;
+  --surface: #f3e8d6;
+  --foreground: #241414;
+  --muted-foreground: #6b4c48;
+
+  --sindoor: #8b1e24;
+  --sindoor-deep: #5a0f14;
+  --sindoor-bright: #b82930;
+
+  --gold: #c99a3b;
+  --gold-light: #e8c872;
+  --marigold: #e88d14;
+  --haldi: #f4b41a;
+
+  --mehendi: #2b5b42;
+  --peacock: #174e5c;
+  --border-gold: rgba(201, 154, 59, 0.35);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted-foreground);
+
+  --color-sindoor: var(--sindoor);
+  --color-sindoor-deep: var(--sindoor-deep);
+  --color-sindoor-bright: var(--sindoor-bright);
+
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-marigold: var(--marigold);
+  --color-haldi: var(--haldi);
+
+  --color-mehendi: var(--mehendi);
+  --color-peacock: var(--peacock);
+  --color-border-gold: var(--border-gold);
+
+  --font-serif: var(--font-cormorant), var(--font-tiro-marathi), Georgia, serif;
+  --font-display: var(--font-rozha), var(--font-tiro-marathi), serif;
+  --font-sans: var(--font-jakarta), var(--font-noto-devanagari), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--sindoor);
+  color: var(--background);
 }
