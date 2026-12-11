@@ -37,8 +37,9 @@ export function SilkZariShaderBg({
     const container = containerRef.current;
     if (!container) return;
 
+    const isMobile = window.innerWidth < 768;
     const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
+      dpr: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5),
       alpha: true,
     });
     const gl = renderer.gl;

@@ -41,9 +41,9 @@ const notoDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "Shubh Vivah — Traditional Indian Wedding",
+  title: "शुभ विवाह • Shubham & Yogeshwari",
   description:
-    "Animated 3D & shader-powered Indian traditional wedding landing experience.",
+    "You are cordially invited to celebrate the auspicious wedding of Yogeshwari Ashok Bansod & Shubham Bhaurao Nanote on 27 January 2027.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

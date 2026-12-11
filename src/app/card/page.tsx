@@ -108,8 +108,13 @@ export default function CardPage() {
   const [showShlok, setShowShlok] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBgPlaying, setIsBgPlaying] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const bgMusicRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
 
   const startBgMusic = () => {
     const bg = bgMusicRef.current;
@@ -230,19 +235,19 @@ export default function CardPage() {
       }}
     >
       {/* Full-page WebGL Silk Zari Shader & Floating Petals Background */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 opacity-55">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 opacity-55 transform-gpu">
         <SilkZariShaderBg variant="ivory" />
       </div>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 opacity-65">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 opacity-65 transform-gpu">
         <WeddingCanvas>
           <ambientLight intensity={0.8} />
           <directionalLight position={[3, 4, 5]} intensity={1.5} color="#FFF3D6" />
-          <FloatingMarigoldPetals count={26} />
+          <FloatingMarigoldPetals count={isMobile ? 12 : 26} />
         </WeddingCanvas>
       </div>
 
       {/* Subtle Transparent Cultural Assets in Corners */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden transform-gpu">
         <img
           src={WEDDING_ASSETS.images.marigoldIllustration}
           alt=""
@@ -265,10 +270,10 @@ export default function CardPage() {
         />
       </div>
 
-      {/* Full-page handmade invitation paper grain */}
+      {/* Full-page handmade invitation paper grain (fixed to viewport to avoid scroll repaint) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-multiply"
+        className="pointer-events-none fixed inset-0 opacity-[0.16] mix-blend-multiply transform-gpu"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='paper'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.52  0 0 0 0 0.38  0 0 0 0 0.16  0 0 0 0.75 0'/></filter><rect width='100%25' height='100%25' filter='url(%23paper)'/></svg>\")",

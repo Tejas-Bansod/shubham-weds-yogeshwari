@@ -13,8 +13,8 @@ interface WeddingCanvasProps extends CanvasProps {
 export function WeddingCanvas({ children, ...props }: WeddingCanvasProps) {
   return (
     <Canvas
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true }}
+      dpr={[1, 1.5]}
+      gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
       camera={{ position: [0, 0, 5], fov: 45 }}
       {...props}
     >
